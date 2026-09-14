@@ -13,14 +13,14 @@ export class SmsCatapulte {
   private http: HttpClient;
 
   constructor(config: SmsCatapulteConfig) {
-    if (!config.apiKey) {
+    if (typeof config?.apiKey !== "string" || !config.apiKey.trim()) {
       throw new SmsCatapulteError(
         0,
         "configuration_error",
         "apiKey is required"
       );
     }
-    if (!config.baseUrl) {
+    if (typeof config.baseUrl !== "string" || !config.baseUrl.trim()) {
       throw new SmsCatapulteError(
         0,
         "configuration_error",
@@ -50,9 +50,12 @@ export class SmsCatapulte {
 
   /** Get a single SMS by ID */
   async get(id: string): Promise<SmsDetail> {
+    if (typeof id !== "string" || !id.trim() || id === "." || id === "..") {
+      throw new SmsCatapulteError(0, "validation_error", "A non-empty SMS ID is required");
+    }
     return this.http.request<SmsDetail>({
       method: "GET",
-      path: `/v1/sms/${id}`,
+      path: `/v1/sms/${encodeURIComponent(id)}`,
     });
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@smscatapulte/sdk-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK for SMSCatapulte — send SMS via your phone relay",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -8,16 +8,25 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -28,5 +37,11 @@
     "node": ">=18"
   },
   "sideEffects": false,
-  "keywords": ["sms", "smscatapulte", "sdk", "typescript", "termux"]
+  "keywords": [
+    "sms",
+    "smscatapulte",
+    "sdk",
+    "typescript",
+    "termux"
+  ]
 }
